@@ -1,0 +1,6 @@
+{
+  "name": "MyBudget — Personal Budget Planner",
+  "description": "Local-first personal budget planner, expense tracker, and savings goal organizer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

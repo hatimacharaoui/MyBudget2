@@ -1,0 +1,265 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-app: #faf6f0;
+  --bg-app-gradient: linear-gradient(180deg, #faf6f0 0%, #faf6f0 100%);
+  --bg-surface: #ffffff;
+  --card-surface: #ffffff;
+  --card-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  --bg-subtle: #f3eee5;
+  --bg-hero: #e7efe6;
+  --bg-hero-gradient: linear-gradient(135deg, #e7efe6 0%, #e7efe6 100%);
+  --bg-accent-card: #f6eedc;
+  --bg-accent-gradient: linear-gradient(135deg, #f6eedc 0%, #f6eedc 100%);
+  --bg-sidebar: #f5f0e6;
+  --bg-input: #fcf9f4;
+  --border-color: #eae2d6;
+  --border-strong: #d7cebe;
+  --text-primary: #252e27;
+  --text-secondary: #556157;
+  --text-muted: #78837a;
+  --accent: #6b8b73;
+  --accent-hover: #587660;
+  --accent-contrast: #ffffff;
+  --accent-soft: #e3ece3;
+  --accent-gradient: linear-gradient(135deg, #6b8b73 0%, #587660 100%);
+  --accent-glow: 0 6px 16px -6px rgba(107, 139, 115, 0.3);
+  --progress-gradient: linear-gradient(90deg, #6b8b73 0%, #587660 100%);
+  --decor-primary: #6b8b73;
+  --decor-secondary: #e3ece3;
+  --decor-highlight: #e7efe6;
+  --backdrop-heading: #252e27;
+  --backdrop-subtext: #78837a;
+  --income: #3f6a4a;
+  --income-soft: #e5efe6;
+  --expense: #c47b6b;
+  --expense-soft: #f6e7e3;
+  --warning: #b7791f;
+  --warning-soft: #fbf2dc;
+  --danger: #b84a39;
+  --danger-soft: #f9e4e0;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-app);
+    background-image: var(--bg-app-gradient);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    transition:
+      background-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.theme-surface-transition {
+  transition:
+    background-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.themed-card {
+  background-color: var(--bg-surface);
+}
+
+.themed-hero {
+  background-color: var(--bg-hero);
+}
+
+.themed-accent-card {
+  background-color: var(--bg-accent-card);
+}
+
+.themed-btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease;
+}
+
+.themed-btn-primary:hover:not(:disabled) {
+  opacity: 0.95;
+}
+
+.themed-btn-primary:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+.themed-progress {
+  background-color: var(--accent);
+}
+
+.themed-input {
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 220ms ease;
+}
+
+.themed-input:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+[data-enhanced-theme='true'] .themed-card {
+  background-color: var(--card-surface);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+[data-enhanced-theme='true'] .themed-hero {
+  background-color: var(--bg-hero);
+  background-image: var(--bg-hero-gradient);
+  box-shadow: var(--card-shadow);
+}
+
+[data-enhanced-theme='true'] .themed-accent-card {
+  background-color: var(--bg-accent-card);
+  background-image: var(--bg-accent-gradient);
+  box-shadow: var(--card-shadow);
+}
+
+[data-enhanced-theme='true'] .themed-btn-primary {
+  background-color: var(--accent);
+  background-image: var(--accent-gradient);
+  box-shadow: var(--accent-glow);
+  color: var(--accent-contrast);
+}
+
+[data-enhanced-theme='true'] .themed-progress {
+  background-color: var(--accent);
+  background-image: var(--progress-gradient);
+}
+
+.themed-backdrop-heading {
+  color: var(--text-primary);
+}
+
+.themed-backdrop-subtext {
+  color: var(--text-muted);
+}
+
+[data-enhanced-theme='true'] .themed-backdrop-heading {
+  color: var(--backdrop-heading);
+}
+
+[data-enhanced-theme='true'] .themed-backdrop-subtext {
+  color: var(--backdrop-subtext);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .theme-surface-transition,
+  .themed-btn-primary,
+  .themed-input {
+    transition: none !important;
+  }
+}
+
+.font-display {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Shared page experience: consistent rhythm, readable forms and accessible focus. */
+.page-stack {
+  width: 100%;
+  min-width: 0;
+  animation: page-enter 220ms ease-out both;
+}
+
+.page-stack > header:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.page-stack h1 {
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.page-stack .themed-card,
+.page-stack .themed-hero,
+.page-stack .themed-accent-card {
+  transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.page-stack .themed-card {
+  box-shadow: 0 5px 20px -15px rgba(20, 30, 24, 0.28);
+}
+
+[data-enhanced-theme='true'] .page-stack .themed-card {
+  box-shadow: var(--card-shadow);
+}
+
+.page-stack input:not([type='checkbox']):not([type='radio']),
+.page-stack select,
+.page-stack textarea {
+  min-height: 42px;
+  border-radius: 0.85rem;
+  background-color: var(--bg-input, var(--bg-surface));
+  color: var(--text-primary);
+}
+
+.page-stack button,
+nav button,
+header button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.page-stack button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .page-stack .themed-card:hover {
+    box-shadow: 0 12px 28px -18px rgba(20, 30, 24, 0.32);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-stack { animation: none !important; }
+  .page-stack .themed-card,
+  .page-stack .themed-hero,
+  .page-stack .themed-accent-card { transition: none !important; }
+}
